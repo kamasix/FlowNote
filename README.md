@@ -5,7 +5,6 @@ Nowoczesna aplikacja do robienia notatek z AI-powered generowaniem materiałów 
 ![FlowNote](https://img.shields.io/badge/version-1.0.0-blue.svg)
 ![PHP](https://img.shields.io/badge/PHP-8.0-777BB4?logo=php)
 ![MySQL](https://img.shields.io/badge/MySQL-8.0-4479A1?logo=mysql&logoColor=white)
-![License](https://img.shields.io/badge/license-Unlicense-green.svg)
 
 ## ✨ Funkcje
 
@@ -204,20 +203,20 @@ define('AI_PROVIDER', 'gemini');
 
 ## 📄 Licencja
 
-Ten projekt jest udostępniony jako **Unlicense** - kod jest własnością publiczną i możesz robić z nim co chcesz bez żadnych ograniczeń.
+Ten projekt jest udostępniony na zasadach **All Rights Reserved**.
+Oznacza to, że wszystkie prawa są zastrzeżone, a kod nie może być kopiowany, modyfikowany, używany, publikowany, sprzedawany, komercjalizowany ani rozpowszechniany bez wyraźnej pisemnej zgody autora.
 
 ```
-This is free and unencumbered software released into the public domain.
+All Rights Reserved.
 
-Anyone is free to copy, modify, publish, use, compile, sell, or
-distribute this software, either in source code form or as a compiled
-binary, for any purpose, commercial or non-commercial, and by any means.
+You may NOT copy, modify, distribute, publish, sublicense,
+sell or use this software in any form without explicit
+written permission from the author.
 ```
 
 ## 🙏 Podziękowania
 
 - **Google Gemini** - Funkcje AI
-- **Unreal Engine** - Inspiracja UI/UX
 - **Inter Font** - Typografia
 - **XAMPP** - Środowisko deweloperskie
 
