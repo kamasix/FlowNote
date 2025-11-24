@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FlowNote - Notatka</title>
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="stylesheet" href="css/note.css">
+    <script src="js/translations.js"></script>
+    <script src="js/cookies.js"></script>
+</head>
+<body>
+    <header class="navbar">
+        <div class="brand">
+            <a href="dashboard.html" class="logo">← FlowNote</a>
+        </div>
+        <div class="nav-actions">
+            <button id="copyLinkBtn" class="ghost-btn" data-i18n="copy_link">Kopiuj link</button>
+            <button class="theme-toggle" id="themeToggle" data-i18n-title="theme_toggle">◐</button>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="note-hero">
+            <div>
+                <p class="eyebrow">NOTATKA</p>
+                <h1 id="noteTitle">Ładowanie...</h1>
+                <div class="meta">
+                    <span id="noteDate"></span>
+                </div>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <h2>Oryginalna tresc</h2>
+            <div id="originalContent" class="content-box">
+                <p class="loading">Ladowanie...</p>
+            </div>
+        </section>
+
+        <section class="generation-panel">
+            <div>
+                <p class="eyebrow">AI</p>
+                <h2>Generuj materialy</h2>
+            </div>
+            <div class="generation-buttons">
+                <button class="gen-btn" onclick="generateContent('summary')" id="summaryBtn">Streszczenie</button>
+                <button class="gen-btn" onclick="generateContent('flashcards')" id="flashcardsBtn">Fiszki</button>
+                <button class="gen-btn" onclick="generateContent('quiz')" id="quizBtn">Quiz</button>
+                <button class="gen-btn" onclick="generateContent('mindmap')" id="mindmapBtn">Mapa mysli</button>
+            </div>
+        </section>
+
+        <section id="summarySection" class="content-section" style="display:none;">
+            <h2>Streszczenie</h2>
+            <div id="summaryContent" class="content-box"></div>
+        </section>
+
+        <section id="flashcardsSection" class="content-section" style="display:none;">
+            <h2>Fiszki</h2>
+            <div id="flashcardsContainer">
+                <div id="flashcardDisplay" class="flashcard">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-front">
+                            <h3>Pytanie</h3>
+                            <p id="flashcardQuestion"></p>
+                        </div>
+                        <div class="flashcard-back">
+                            <h3>Odpowiedz</h3>
+                            <p id="flashcardAnswer"></p>
+                        </div>
+                    </div>
+                </div>
+                <div class="flashcard-controls">
+                    <button onclick="prevFlashcard()" class="ghost-btn">Poprzednia</button>
+                    <span id="flashcardCounter"></span>
+                    <button onclick="nextFlashcard()" class="ghost-btn">Nastepna</button>
+                </div>
+                <button onclick="flipFlashcard()" class="btn primary">Odkryj odpowiedz</button>
+            </div>
+        </section>
+
+        <section id="quizSection" class="content-section" style="display:none;">
+            <h2>Quiz</h2>
+            <div id="quizContainer"></div>
+        </section>
+
+        <section id="mindmapSection" class="content-section" style="display:none;">
+            <h2>Mapa mysli</h2>
+            <div id="mindmapContainer" class="mindmap"></div>
+        </section>
+    </main>
+
+    <div class="dialog-overlay" id="dialogOverlay">
+        <div class="dialog-box">
+            <div class="dialog-title"></div>
+            <div class="dialog-message"></div>
+            <div class="dialog-actions"></div>
+        </div>
+    </div>
+
+    <script src="js/note.js?v=20251124171817"></script>
+</body>
+</html>

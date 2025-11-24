@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FlowNote - Panel</title>
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <script src="js/translations.js"></script>
+    <script src="js/cookies.js"></script>
+</head>
+<body>
+    <div class="page">
+        <header class="navbar">
+            <div class="brand">
+                <div class="brand-mark"></div>
+                <span>FlowNote</span>
+            </div>
+            <div class="nav-actions">
+                <button class="theme-toggle" id="themeToggle" data-i18n-title="theme_toggle">◐</button>
+                <div class="user-dropdown" id="userDropdown">
+                    <button class="user-btn" id="userBtn">
+                        <span class="user-name" id="userName">Użytkownik</span>
+                        <span class="dropdown-arrow">▼</span>
+                    </button>
+                    <div class="dropdown-menu">
+                        <button class="dropdown-item" id="profileBtn">
+                            <span>⚙️</span>
+                            <span data-i18n="profile">Ustawienia profilu</span>
+                        </button>
+                        <div class="dropdown-divider"></div>
+                        <button class="dropdown-item danger" id="logoutBtn">
+                            <span>🚪</span>
+                            <span data-i18n="logout">Wyloguj</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main class="content">
+            <section class="hero">
+                <div>
+                    <div class="eyebrow">NOTATKI + AI</div>
+                    <h1>Ucz się efektywniej z AI</h1>
+                    <p>FlowNote łączy Twoje notatki z mocą sztucznej inteligencji. Generuj streszczenia, fiszki, quizy i mapy myśli automatycznie. Wszystkie notatki są publiczne - udostępniaj je po ID.</p>
+                    <div class="tech-pills">
+                        <span class="pill">Google Gemini AI</span>
+                        <span class="pill">Streszczenia</span>
+                        <span class="pill">Fiszki do nauki</span>
+                        <span class="pill">Quizy</span>
+                        <span class="pill">Mapy myśli</span>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section">
+                <header class="section__header">
+                    <div>
+                        <p class="eyebrow">TWOJE NOTATKI</p>
+                        <h2>Wszystkie notatki</h2>
+                    </div>
+                    <div class="section__actions">
+                        <button class="btn primary" onclick="showCreateNote()">+ Notatka</button>
+                    </div>
+                </header>
+                <div id="notesGrid" class="notes-grid"></div>
+                <div id="emptyState" class="empty-state" style="display:none;">
+                    <div class="empty-card">
+                        <p>Brak notatek. Zacznij od pierwszej.</p>
+                        <button class="btn primary" onclick="showCreateNote()">Utwórz notatkę</button>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section">
+                <header class="section__header">
+                    <div>
+                        <p class="eyebrow">UDOSTĘPNIONE</p>
+                        <h2>Dodaj notatkę po ID</h2>
+                    </div>
+                    <div class="section__actions">
+                        <button class="ghost-btn" onclick="loadSharedNotes()">Odśwież</button>
+                        <button class="btn primary" onclick="showAddSharedNote()">+ Dodaj po ID</button>
+                    </div>
+                </header>
+                <div id="sharedGrid" class="notes-grid"></div>
+                <div id="sharedEmpty" class="empty-state" style="display:none;">
+                    <div class="empty-card">Nie masz jeszcze żadnych dodanych notatek.</div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Create Note Modal -->
+    <div id="createNoteModal" class="modal">
+        <div class="modal-content">
+            <button class="close" type="button" aria-label="Zamknij" onclick="closeCreateNote()">×</button>
+            <h2>Nowa notatka</h2>
+            
+            <form id="createNoteForm">
+                <div class="form-group">
+                    <label for="noteTitle">Tytuł</label>
+                    <input type="text" id="noteTitle" name="title" required placeholder="Np. Historia Polski - II wojna">
+                </div>
+
+                <div class="form-group">
+                    <label for="noteContent">Treść do nauki</label>
+                    <textarea id="noteContent" name="content" rows="10" required placeholder="Wklej tutaj materiał do nauki..."></textarea>
+                    <small>Wklej notatki, artykuł lub dowolny tekst edukacyjny.</small>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" class="ghost-btn" onclick="closeCreateNote()">Anuluj</button>
+                    <button type="submit" class="btn primary">Utwórz notatkę</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add Shared Note Modal -->
+    <div id="addSharedModal" class="modal">
+        <div class="modal-content">
+            <button class="close" type="button" aria-label="Zamknij" onclick="closeAddShared()">×</button>
+            <h2>Dodaj notatkę po ID</h2>
+            
+            <form id="addSharedForm">
+                <div class="form-group">
+                    <label for="sharedNoteId">ID lub link notatki</label>
+                    <input type="text" id="sharedNoteId" name="note_id" required placeholder="Wklej link lub ID">
+                    <small>Możesz wkleić cały link (note.html?id=xxx) lub samo ID</small>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" class="ghost-btn" onclick="closeAddShared()">Anuluj</button>
+                    <button type="submit" class="btn primary">Dodaj</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Profile Modal -->
+    <div id="profileModal" class="modal">
+        <div class="modal-content">
+            <button class="close" type="button" aria-label="Zamknij" onclick="toggleProfileModal(false)">×</button>
+            <h2>Ustawienia profilu</h2>
+            <form id="profileForm" enctype="multipart/form-data">
+                <div class="profile-grid">
+                    <div class="form-group">
+                        <label>Nazwa użytkownika</label>
+                        <input type="text" name="username" id="profileUsername" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" name="email" id="profileEmail" required>
+                    </div>
+                </div>
+                <div class="divider"></div>
+                <div class="form-group">
+                    <label>Zmiana hasła</label>
+                    <input type="password" name="current_password" placeholder="Obecne hasło">
+                </div>
+                <div class="form-group">
+                    <input type="password" name="new_password" placeholder="Nowe hasło">
+                </div>
+                <div class="form-group">
+                    <input type="password" name="confirm_password" placeholder="Potwierdź nowe hasło">
+                </div>
+                <div class="modal-actions">
+                    <div id="profileMessage"></div>
+                    <button type="submit" class="btn primary">Zapisz zmiany</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Custom Dialog -->
+    <div class="dialog-overlay" id="dialogOverlay">
+        <div class="dialog-box">
+            <div class="dialog-title" id="dialogTitle"></div>
+            <div class="dialog-message" id="dialogMessage"></div>
+            <div class="dialog-actions" id="dialogActions"></div>
+        </div>
+    </div>
+
+    <script src="js/dashboard.js?v=20251124174709"></script>
+</body>
+</html>
+<!-- cache: 20251124174709 -->
